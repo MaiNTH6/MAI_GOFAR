@@ -211,6 +211,16 @@
         document.head.appendChild(style);
     }
 
+    function trackEvent(eventName, params) {
+        try {
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', eventName, params || {});
+            } else if (Array.isArray(window.dataLayer)) {
+                window.dataLayer.push(Object.assign({ event: eventName }, params || {}));
+            }
+        } catch (e) {}
+    }
+
     function showToast(msg) {
         if (typeof window.showToast === 'function') {
             try { window.showToast(msg, '✨'); return; } catch (e) {}
@@ -336,19 +346,28 @@
         }
 
         // Bind events
+        const btnFb = wrap.querySelector('.gf-btn-fb');
+        if (btnFb) {
+            btnFb.addEventListener('click', () => trackEvent('gofar_share', { method: 'facebook', page: curFile }));
+        }
         const btnCopy = document.getElementById('gfBtnCopyUrl');
         if (btnCopy) {
-            btnCopy.addEventListener('click', () => copyText(shareUrl, '✅ Đã sao chép liên kết bài viết!'));
+            btnCopy.addEventListener('click', () => {
+                trackEvent('gofar_share', { method: 'copy_link', page: curFile });
+                copyText(shareUrl, '✅ Đã sao chép liên kết bài viết!');
+            });
         }
         const btnZalo = document.getElementById('gfBtnZalo');
         if (btnZalo) {
             btnZalo.addEventListener('click', () => {
+                trackEvent('gofar_share', { method: 'zalo', page: curFile });
                 copyText(shareUrl, '💬 Đã copy link! Hãy dán vào tin nhắn Zalo để gửi cho người thân.');
             });
         }
         const btnNative = document.getElementById('gfBtnNative');
         if (btnNative && navigator.share) {
             btnNative.addEventListener('click', () => {
+                trackEvent('gofar_share', { method: 'native_share', page: curFile });
                 navigator.share({ title: pageTitle, text: pageTitle + ' — GO FAR', url: shareUrl }).catch(() => {});
             });
         }
@@ -427,6 +446,7 @@
         link.download = 'chung-nhan-hanh-huong-gofar.png';
         link.href = canvas.toDataURL('image/png');
         link.click();
+        trackEvent('gofar_download_certificate', { page: getCurrentFile() });
         showToast('📸 Đã tải ảnh Chứng Nhận Hành Hương về máy!');
     }
 
