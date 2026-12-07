@@ -98,6 +98,57 @@
                 background: linear-gradient(135deg, #10B981, #059669);
                 color: #fff;
             }
+            .gf-btn-maps {
+                background: linear-gradient(135deg, #0ea5e9, #0284c7);
+                color: #fff;
+                border-color: rgba(125, 211, 252, 0.35);
+            }
+            .gf-maps-inline-bar {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.85rem;
+                background: linear-gradient(135deg, rgba(14, 165, 233, 0.14) 0%, rgba(16, 185, 129, 0.12) 100%);
+                border: 1px solid rgba(56, 189, 248, 0.38);
+                border-radius: 14px;
+                padding: 0.9rem 1.15rem;
+                margin: 0 0 1.6rem;
+            }
+            .gf-maps-inline-text {
+                font-size: 0.88rem;
+                color: #e2e8f0;
+                line-height: 1.45;
+            }
+            .gf-maps-inline-text strong {
+                color: #7dd3fc;
+            }
+            .gf-maps-inline-btns {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.55rem;
+            }
+            .gf-maps-sidebar-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.45rem;
+                width: 100%;
+                margin-top: 0.9rem;
+                padding: 0.68rem 1rem;
+                border-radius: 12px;
+                background: linear-gradient(135deg, #0ea5e9, #0284c7);
+                color: #fff !important;
+                font-size: 0.86rem;
+                font-weight: 700;
+                text-decoration: none !important;
+                box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+            }
+            .gf-maps-sidebar-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 22px rgba(2, 132, 199, 0.5);
+            }
             .gf-btn-cert {
                 background: linear-gradient(135deg, #fbbf24, #f59e0b);
                 color: #0b1926;
@@ -278,6 +329,63 @@
         return window.location.href;
     }
 
+    function getDestinationMapQuery() {
+        const rawTitle = document.title.replace(/\s*\|\s*GO FAR.*$/i, '').trim();
+        const shortName = rawTitle.split(/\s+[—–-]\s+/)[0].trim();
+        const cleaned = shortName
+            .replace(/\(/g, ', ')
+            .replace(/\)/g, '')
+            .replace(/\s*&\s*/g, ' ')
+            .replace(/\s*,\s*,/g, ',')
+            .replace(/\s+/g, ' ')
+            .trim();
+        return cleaned + ', Việt Nam';
+    }
+
+    function injectGoogleMapsDirections() {
+        const curFile = getCurrentFile();
+        if (!curFile.startsWith('destination-')) return;
+
+        const query = getDestinationMapQuery();
+        const dirUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(query);
+        const searchUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+        const displayPlace = query.replace(/,\s*Việt Nam$/, '');
+
+        // 1. Add button inside sidebar info card (desktop)
+        const infoCard = document.querySelector('.sidebar .info-card, .sidebar-card');
+        if (infoCard && !infoCard.querySelector('.gf-maps-sidebar-btn')) {
+            const sbBtn = document.createElement('a');
+            sbBtn.className = 'gf-maps-sidebar-btn';
+            sbBtn.href = dirUrl;
+            sbBtn.target = '_blank';
+            sbBtn.rel = 'noopener noreferrer';
+            sbBtn.innerHTML = '🗺️ Chỉ Đường Google Maps';
+            sbBtn.addEventListener('click', () => trackEvent('gofar_maps_click', { placement: 'sidebar', page: curFile }));
+            infoCard.appendChild(sbBtn);
+        }
+
+        // 2. Add compact directions bar at the top of main article (visible on both mobile & desktop)
+        const mainArea = document.querySelector('.article-main, main .container, .content-container');
+        if (mainArea && !document.getElementById('gfMapsTopBar')) {
+            const bar = document.createElement('div');
+            bar.id = 'gfMapsTopBar';
+            bar.className = 'gf-maps-inline-bar';
+            bar.innerHTML = `
+                <div class="gf-maps-inline-text">
+                    📍 <strong>${displayPlace}</strong> — Mở bản đồ định vị &amp; chỉ đường trực tiếp từ vị trí của bạn
+                </div>
+                <div class="gf-maps-inline-btns">
+                    <a class="gf-btn gf-btn-maps" style="padding:0.5rem 1rem;font-size:0.84rem;" target="_blank" rel="noopener noreferrer" href="${dirUrl}">🧭 Chỉ Đường Ngay</a>
+                    <a class="gf-btn gf-btn-copy" style="padding:0.5rem 0.95rem;font-size:0.84rem;" target="_blank" rel="noopener noreferrer" href="${searchUrl}">🗺️ Xem Vị Trí</a>
+                </div>
+            `;
+            bar.querySelectorAll('a').forEach((a, i) => {
+                a.addEventListener('click', () => trackEvent('gofar_maps_click', { placement: i === 0 ? 'top_dir' : 'top_search', page: curFile }));
+            });
+            mainArea.insertBefore(bar, mainArea.firstChild);
+        }
+    }
+
     function buildShareAndRelatedSection() {
         const curFile = getCurrentFile();
         if (curFile === 'index.html' || curFile === 'policy.html') return;
@@ -296,6 +404,7 @@
             <div class="gf-share-title">✨ Chia Sẻ Cẩm Nang Này Đến Người Thân & Bạn Bè</div>
             <p class="gf-share-sub">${isSpiritual ? 'Lưu lại hoặc gửi lộ trình chiêm bái & bài văn khấn chuẩn mực này cho chuyến đi lễ sắp tới.' : 'Lưu lại hoặc chia sẻ cẩm nang du lịch này để cùng lên lịch trình khám phá Việt Nam.'}</p>
             <div class="gf-share-btns">
+                ${curFile.startsWith('destination-') ? `<a class="gf-btn gf-btn-maps" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(getDestinationMapQuery())}">🗺️ Chỉ đường Google Maps</a>` : ''}
                 <a class="gf-btn gf-btn-fb" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}">📘 Chia sẻ Facebook</a>
                 <button type="button" class="gf-btn gf-btn-zalo" id="gfBtnZalo">💬 Gửi qua Zalo</button>
                 <button type="button" class="gf-btn gf-btn-copy" id="gfBtnCopyUrl">🔗 Sao chép liên kết</button>
@@ -530,6 +639,7 @@
 
     document.addEventListener('DOMContentLoaded', function () {
         injectStyles();
+        injectGoogleMapsDirections();
         buildShareAndRelatedSection();
         enhanceCompletionModal();
         enhancePrayerCopy();
