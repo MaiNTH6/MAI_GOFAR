@@ -69,17 +69,6 @@
       "caption": "Vẻ đẹp mộc mạc, nguyên sơ hai bên bờ Suối Yến với rặng lau sậy đung đưa trong gió nhẹ."
     },
     {
-      "id": "real-07",
-      "type": "image",
-      "src": "images/real-chua-huong/chuahuong_real_07.webp",
-      "title": "Con đường bậc đá rợp cờ Phật giáo dẫn lên Chùa Thiên Trù",
-      "category": "thien-tru",
-      "location": "Chùa Thiên Trù",
-      "date": "2026",
-      "author": "GO FAR Thực Địa",
-      "caption": "Lối đi bộ rộng rãi hai bên rợp bóng đại thụ và hàng cờ ngũ sắc trang nghiêm tiến vào khu Chùa Thiên Trù."
-    },
-    {
       "id": "real-08",
       "type": "image",
       "src": "images/real-chua-huong/chuahuong_real_08.webp",
@@ -88,7 +77,7 @@
       "location": "Chùa Thiên Trù",
       "date": "2026",
       "author": "GO FAR Thực Địa",
-      "caption": "Không khí thanh tịnh, trong lành trên tuyến đường bậc đá từ Bến Trò lên Chùa Thiên Trù."
+      "caption": "Không khí thanh tịnh, trong lành trên tuyến đường bậc đá rợp cờ Phật giáo từ Bến Trò lên Chùa Thiên Trù."
     },
     {
       "id": "real-09",
@@ -393,7 +382,7 @@
       "id": "real-vid-03",
       "type": "video",
       "src": "images/real-chua-huong/chuahuong_real_video_03.mp4",
-      "poster": "images/real-chua-huong/chuahuong_real_07.webp",
+      "poster": "images/real-chua-huong/chuahuong_real_08.webp",
       "title": "Video thực tế #03 — Bước chân lên đường bậc đá Thiên Trù",
       "category": "video",
       "location": "Chùa Thiên Trù",
