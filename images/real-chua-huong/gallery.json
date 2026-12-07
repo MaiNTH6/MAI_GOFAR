@@ -1,7 +1,20 @@
 {
   "destination": "Chùa Hương (Hương Sơn, Mỹ Đức, Hà Nội)",
-  "description": "Kho lưu trữ 33 ảnh chụp và 10 video quay thực tế theo đúng hành trình chiêm bái từ Đền Trình, Suối Yến, Chùa Thiên Trù đến Động Hương Tích.",
+  "description": "Kho lưu trữ 1 video tổng hợp hành trình (1 phút 56 giây) và 31 ảnh chụp thực tế từ Đền Trình, Suối Yến, Chùa Thiên Trù đến Động Hương Tích.",
   "photos": [
+    {
+      "id": "real-vid-full",
+      "type": "video",
+      "featured": true,
+      "src": "images/real-chua-huong/chuahuong_hanh_trinh_thuc_te.mp4",
+      "poster": "images/real-chua-huong/chuahuong_real_13.webp",
+      "title": "🎥 Phim Ngắn Thực Tế: Trọn Vẹn Hành Trình Chiêm Bái Chùa Hương (1 phút 56 giây)",
+      "category": "video",
+      "location": "Đền Trình • Suối Yến • Chùa Thiên Trù • Động Hương Tích",
+      "date": "2026",
+      "author": "GO FAR Thực Địa",
+      "caption": "Thước phim tổng hợp 10 phân đoạn quay thực tế liền mạch từ Đền Trình, xuôi thuyền nan trên dòng Suối Yến, qua Cổng Nam Thiên Môn, Điện Tam Bảo Chùa Thiên Trù, Cáp Treo cho đến lòng Động Hương Tích."
+    },
     {
       "id": "real-01",
       "type": "image",
@@ -342,126 +355,6 @@
       "date": "2026",
       "author": "GO FAR Thực Địa",
       "caption": "Hình ảnh Núi Voi Phục nổi tiếng trên dòng Suối Yến — thế núi đá vôi tự nhiên mang dáng hình chú voi đang quỳ phục chầu về đất Phật Hương Sơn dưới ánh nắng chiều bình yên."
-    },
-    {
-      "id": "real-vid-01",
-      "type": "video",
-      "src": "images/real-chua-huong/chuahuong_real_video_01.mp4",
-      "poster": "images/real-chua-huong/chuahuong_real_01.webp",
-      "title": "Video thực tế #01 — Hành trình khởi đầu tại Đền Trình & Suối Yến",
-      "category": "video",
-      "location": "Đền Trình • Suối Yến",
-      "date": "2026",
-      "author": "GO FAR Thực Địa",
-      "caption": "Thước phim quay trực tiếp không khí thanh bình ngày hành hương về đất Phật Chùa Hương."
-    },
-    {
-      "id": "real-vid-02",
-      "type": "video",
-      "src": "images/real-chua-huong/chuahuong_real_video_02.mp4",
-      "poster": "images/real-chua-huong/chuahuong_real_04.webp",
-      "title": "Video thực tế #02 — Xuôi thuyền nan trên dòng Suối Yến",
-      "category": "video",
-      "location": "Suối Yến",
-      "date": "2026",
-      "author": "GO FAR Thực Địa",
-      "caption": "Cảm nhận tiếng mái chèo khua nước êm đềm giữa cảnh sắc non nước Hương Sơn."
-    },
-    {
-      "id": "real-vid-03",
-      "type": "video",
-      "src": "images/real-chua-huong/chuahuong_real_video_03.mp4",
-      "poster": "images/real-chua-huong/chuahuong_real_08.webp",
-      "title": "Video thực tế #03 — Bước chân lên đường bậc đá Thiên Trù",
-      "category": "video",
-      "location": "Chùa Thiên Trù",
-      "date": "2026",
-      "author": "GO FAR Thực Địa",
-      "caption": "Góc quay thực tế dọc con đường cờ Phật giáo rợp bóng cây dẫn lên Chùa Thiên Trù."
-    },
-    {
-      "id": "real-vid-04",
-      "type": "video",
-      "src": "images/real-chua-huong/chuahuong_real_video_04.mp4",
-      "poster": "images/real-chua-huong/chuahuong_real_11.webp",
-      "title": "Video thực tế #04 — Cổng Nam Thiên Môn & Gác Chuông Thiên Trù",
-      "category": "video",
-      "location": "Chùa Thiên Trù",
-      "date": "2026",
-      "author": "GO FAR Thực Địa",
-      "caption": "Toàn cảnh kiến trúc cổ kính tại khu vực Nam Thiên Môn và Gác Chuông Chùa Thiên Trù."
-    },
-    {
-      "id": "real-vid-05",
-      "type": "video",
-      "src": "images/real-chua-huong/chuahuong_real_video_05.mp4",
-      "poster": "images/real-chua-huong/chuahuong_real_16.webp",
-      "title": "Video thực tế #05 — Không gian Điện Tam Bảo Chùa Thiên Trù",
-      "category": "video",
-      "location": "Chùa Thiên Trù",
-      "date": "2026",
-      "author": "GO FAR Thực Địa",
-      "caption": "Ghi hình thực tế tại sân chính và Điện Tam Bảo uy nghiêm giữa núi rừng Hương Sơn."
-    },
-    {
-      "id": "real-vid-06",
-      "type": "video",
-      "src": "images/real-chua-huong/chuahuong_real_video_06.mp4",
-      "poster": "images/real-chua-huong/chuahuong_real_20.webp",
-      "title": "Video thực tế #06 — Bảo Tháp & Khuôn viên Chùa Thiên Trù",
-      "category": "video",
-      "location": "Chùa Thiên Trù",
-      "date": "2026",
-      "author": "GO FAR Thực Địa",
-      "caption": "Toàn cảnh bảo tháp nhiều tầng và khuôn viên thanh tịnh tại Chùa Thiên Trù."
-    },
-    {
-      "id": "real-vid-07",
-      "type": "video",
-      "src": "images/real-chua-huong/chuahuong_real_video_07.mp4",
-      "poster": "images/real-chua-huong/chuahuong_real_24.webp",
-      "title": "Video thực tế #07 — Ngắm dãy núi Hương Sơn từ trên cao",
-      "category": "video",
-      "location": "Hương Sơn",
-      "date": "2026",
-      "author": "GO FAR Thực Địa",
-      "caption": "Thước phim bao quát biển núi đá vôi trùng điệp trên hành trình lên Động Hương Tích."
-    },
-    {
-      "id": "real-vid-08",
-      "type": "video",
-      "src": "images/real-chua-huong/chuahuong_real_video_08.mp4",
-      "poster": "images/real-chua-huong/chuahuong_real_27.webp",
-      "title": "Video thực tế #08 — Bậc đá dẫn xuống Động Hương Tích",
-      "category": "video",
-      "location": "Động Hương Tích",
-      "date": "2026",
-      "author": "GO FAR Thực Địa",
-      "caption": "Trải nghiệm thực tế bước chân qua những bậc đá cổ tiến vào cửa Động Hương Tích."
-    },
-    {
-      "id": "real-vid-09",
-      "type": "video",
-      "src": "images/real-chua-huong/chuahuong_real_video_09.mp4",
-      "poster": "images/real-chua-huong/chuahuong_real_28.webp",
-      "title": "Video thực tế #09 — Chiêm bái bên trong Động Hương Tích",
-      "category": "video",
-      "location": "Động Hương Tích",
-      "date": "2026",
-      "author": "GO FAR Thực Địa",
-      "caption": "Không khí linh thiêng, trang nghiêm bên trong Nam Thiên Đệ Nhất Động."
-    },
-    {
-      "id": "real-vid-10",
-      "type": "video",
-      "src": "images/real-chua-huong/chuahuong_real_video_10.mp4",
-      "poster": "images/real-chua-huong/chuahuong_real_33.webp",
-      "title": "Video thực tế #10 — Khoảnh khắc thanh bình khép lại chuyến hành hương",
-      "category": "video",
-      "location": "Suối Yến • Hương Sơn",
-      "date": "2026",
-      "author": "GO FAR Thực Địa",
-      "caption": "Thước phim thực địa lưu giữ trọn vẹn cảm xúc an nhiên khi rời đất Phật Chùa Hương."
     }
   ]
 }

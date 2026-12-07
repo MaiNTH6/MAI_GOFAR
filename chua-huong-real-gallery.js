@@ -250,6 +250,19 @@
                 display: block;
                 transition: transform 0.35s ease;
             }
+            .real-photo-card.is-featured-video {
+                grid-column: 1 / -1;
+                border-color: rgba(251, 191, 36, 0.5);
+                box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+            }
+            .real-photo-card.is-featured-video .real-photo-thumb.is-video {
+                aspect-ratio: 16 / 9;
+                max-height: 520px;
+                background: #000;
+            }
+            .real-photo-card.is-featured-video .real-photo-thumb video {
+                object-fit: contain;
+            }
             .real-photo-thumb.is-video {
                 cursor: default;
             }
@@ -527,8 +540,9 @@
                         <span class="real-photo-tag">${sourceBadge}</span>
                         <span class="real-photo-loc">📍 ${escapeHtml(locText)}</span>
                    </div>`;
+            const featuredCls = (isVideo && photo.featured) ? ' is-featured-video' : '';
             return `
-                <article class="real-photo-card" data-photo-id="${escapeHtml(photo.id)}">
+                <article class="real-photo-card${featuredCls}" data-photo-id="${escapeHtml(photo.id)}">
                     ${mediaHtml}
                     <div class="real-photo-body">
                         <h4 class="real-photo-title">${escapeHtml(photo.title)}</h4>
