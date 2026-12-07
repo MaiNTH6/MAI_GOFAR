@@ -30,6 +30,237 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Caveat:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="styles.css?v=6">
+    <style>
+        /* GO FAR HERO INSTANT SEARCH & SPRING 2027 SPOTLIGHT */
+        .gf-hero-search-wrap {
+            position: relative;
+            max-width: 720px;
+            margin: 1.6rem auto 1.4rem;
+            z-index: 40;
+        }
+        .gf-hero-search-box {
+            display: flex;
+            align-items: center;
+            background: rgba(13, 31, 45, 0.92);
+            border: 1.5px solid rgba(251, 191, 36, 0.45);
+            border-radius: 999px;
+            padding: 0.45rem 0.65rem 0.45rem 1.25rem;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .gf-hero-search-box:focus-within {
+            border-color: #fbbf24;
+            box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.16), 0 14px 36px rgba(0, 0, 0, 0.48);
+        }
+        .gf-hero-search-icon {
+            font-size: 1.1rem;
+            margin-right: 0.65rem;
+            opacity: 0.9;
+        }
+        .gf-hero-search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #f8fafc;
+            font-size: 0.96rem;
+            font-family: inherit;
+            padding: 0.45rem 0;
+        }
+        .gf-hero-search-box input::placeholder {
+            color: #94a3b8;
+        }
+        .gf-hero-search-clear {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+        .gf-hero-search-clear:hover {
+            background: rgba(251, 191, 36, 0.25);
+            color: #fbbf24;
+        }
+        .gf-hero-quick-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.45rem;
+            margin-top: 0.75rem;
+        }
+        .gf-hero-quick-tags a {
+            font-size: 0.78rem;
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 0.28rem 0.72rem;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .gf-hero-quick-tags a:hover {
+            border-color: rgba(251, 191, 36, 0.6);
+            color: #fbbf24;
+            background: rgba(251, 191, 36, 0.12);
+        }
+        .gf-hero-search-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background: #0d2236;
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            border-radius: 16px;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.68);
+            max-height: 420px;
+            overflow-y: auto;
+            text-align: left;
+            z-index: 100;
+        }
+        .gf-hero-search-dropdown.open {
+            display: block;
+        }
+        .gf-hs-item {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.7rem 0.95rem;
+            text-decoration: none;
+            color: #f8fafc;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            transition: background 0.18s ease;
+        }
+        .gf-hs-item:last-child { border-bottom: none; }
+        .gf-hs-item:hover { background: rgba(251, 191, 36, 0.1); }
+        .gf-hs-item img {
+            width: 68px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+        .gf-hs-info { min-width: 0; flex: 1; }
+        .gf-hs-top {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.18rem;
+        }
+        .gf-hs-badge {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 0.12rem 0.48rem;
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
+        .gf-hs-badge.is-tl {
+            background: rgba(251, 191, 36, 0.18);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.4);
+        }
+        .gf-hs-badge.is-dl {
+            background: rgba(16, 185, 129, 0.18);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+        .gf-hs-title {
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: #fff;
+        }
+        .gf-hs-desc {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .gf-hs-empty {
+            padding: 1.1rem 1.2rem;
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            text-align: center;
+        }
+        .gf-spring-spotlight {
+            margin-bottom: 2.6rem;
+            background: linear-gradient(135deg, rgba(19, 45, 66, 0.96) 0%, rgba(10, 25, 38, 0.98) 100%);
+            border: 1.5px solid rgba(251, 191, 36, 0.42);
+            border-radius: 20px;
+            padding: 1.8rem 1.8rem 1.6rem;
+            box-shadow: 0 14px 38px rgba(0, 0, 0, 0.42);
+        }
+        .gf-spring-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.4rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.35rem;
+        }
+        .gf-spring-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.95rem;
+        }
+        @media (max-width: 980px) {
+            .gf-spring-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 540px) {
+            .gf-spring-grid { grid-template-columns: 1fr; }
+            .gf-spring-spotlight { padding: 1.35rem 1.1rem; }
+        }
+        .gf-spring-card {
+            background: rgba(8, 21, 33, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            overflow: hidden;
+            text-decoration: none;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+        .gf-spring-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(251, 191, 36, 0.65);
+        }
+        .gf-spring-card img {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
+        }
+        .gf-spring-card-body {
+            padding: 0.8rem 0.9rem 0.95rem;
+        }
+        .gf-spring-card-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #34d399;
+            margin-bottom: 0.28rem;
+        }
+        .gf-spring-card-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-bottom: 0.22rem;
+            line-height: 1.35;
+        }
+        .gf-spring-card-sub {
+            font-size: 0.78rem;
+            color: #cbd5e1;
+            line-height: 1.45;
+        }
+    </style>
 
 
 
@@ -291,7 +522,25 @@
 
                 <h1 class="home-hero-title">Chiêm ngưỡng Việt Nam<br><span class="highlight">kỳ vĩ & lộng lẫy.</span></h1>
 
-                <p class="home-hero-subtitle">Nơi lưu giữ và lan tỏa những góc nhìn nghệ thuật tuyệt mỹ về cảnh sắc thiên nhiên, danh lam thắng cảnh và nét đẹp văn hóa con người Việt Nam.</p>
+                <p class="home-hero-subtitle">Cẩm nang du lịch &amp; tâm linh Việt Nam: Khám phá <strong>97+ điểm đến</strong>, <strong>64 chùa đền linh thiêng</strong>, lộ trình chiêm bái, văn khấn chuẩn &amp; kho ảnh thực địa.</p>
+
+                <!-- THANH TÌM KIẾM NHANH 97+ ĐIỂM ĐẾN (CÓ/KHÔNG DẤU) -->
+                <div class="gf-hero-search-wrap">
+                    <div class="gf-hero-search-box">
+                        <span class="gf-hero-search-icon">🔍</span>
+                        <input type="text" id="gfHeroSearchInput" placeholder="Tìm nhanh 97 điểm đến, chùa đền, văn khấn (VD: Chùa Hương, Đền Cô Chín, Hà Giang...)" autocomplete="off" aria-label="Tìm nhanh điểm đến GO FAR">
+                        <button type="button" class="gf-hero-search-clear" id="gfHeroSearchClear" aria-label="Xóa từ khóa">&times;</button>
+                    </div>
+                    <div class="gf-hero-search-dropdown" id="gfHeroSearchDropdown"></div>
+                    <div class="gf-hero-quick-tags">
+                        <a href="destination-chua-huong.html#kho-anh-thuc-te">📸 Chùa Hương (Ảnh &amp; Video thật)</a>
+                        <a href="tam-linh.html">🪷 Gieo Quẻ An Nhiên</a>
+                        <a href="destination-den-co-chin-gieng.html">⛩️ Đền Cô Chín Giếng</a>
+                        <a href="destination-den-con.html">🌊 Đền Cờn</a>
+                        <a href="destination-den-ong-hoang-muoi.html">✨ Đền Ông Hoàng Mười</a>
+                        <a href="destination-ha-giang.html">⛰️ Hà Giang</a>
+                    </div>
+                </div>
 
                 
 
@@ -327,17 +576,53 @@
 
 
 
-            <!-- SPOTLIGHT TÂM LINH & CHÁNH NIỆM -->
-            <div class="spiritual-banner" style="margin-bottom: 2.5rem; background: linear-gradient(135deg, rgba(19, 45, 66, 0.95) 0%, rgba(13, 31, 45, 0.95) 100%); border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 16px; padding: 1.8rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
-                <div style="max-width: 750px;">
-                    <span style="display: inline-block; background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3); padding: 0.2rem 0.75rem; border-radius: 50px; font-size: 0.78rem; font-weight: 700; margin-bottom: 0.6rem; letter-spacing: 0.05em;">🪷 MỤC MỚI: TÂM LINH & CHÁNH NIỆM</span>
-                    <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.45rem; color: #fff; margin-bottom: 0.4rem;">Chốn Thiền Môn Cổ Kính & Không Gian Thư Giãn Tâm Hồn</h3>
-                    <p style="font-size: 0.92rem; color: #cbd5e1; line-height: 1.6; margin: 0;">Trải nghiệm tương tác chánh niệm: <strong>Gõ mõ thiền</strong>, <strong>thắp tâm hương</strong>, <strong>thỉnh đại hồng chung</strong>, <strong>cây ước nguyện cội bồ đề</strong>, <strong>rút thẻ quẻ an nhiên</strong> cùng cẩm nang <strong>văn khấn cổ truyền</strong> & hành trình 18 ngôi chùa linh thiêng 3 miền.</p>
+            <!-- SPOTLIGHT MÙA HÀNH HƯƠNG ĐẦU XUÂN 2027 & TÂM LINH VIỆT NAM -->
+            <div class="gf-spring-spotlight">
+                <div class="gf-spring-top">
+                    <div style="max-width: 760px;">
+                        <span style="display: inline-block; background: rgba(251, 191, 36, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.4); padding: 0.25rem 0.85rem; border-radius: 50px; font-size: 0.78rem; font-weight: 700; margin-bottom: 0.6rem; letter-spacing: 0.05em;">🪷 ĐÓN MÙA HÀNH HƯƠNG ĐẦU XUÂN 2027 • 64 CHÙA &amp; ĐỀN LINH THIÊNG</span>
+                        <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.55rem; color: #fff; margin-bottom: 0.4rem;">Cẩm Nang Đi Lễ 3 Miền, Gieo Quẻ An Nhiên &amp; Kho Tư Liệu Thực Tế</h3>
+                        <p style="font-size: 0.92rem; color: #cbd5e1; line-height: 1.6; margin: 0;">Trải nghiệm <strong>gõ mõ chánh niệm</strong>, <strong>gieo quẻ an nhiên</strong>, bản đồ lộ trình chiêm bái <strong>64 chùa &amp; đền linh thiêng</strong>, copy nhanh <strong>văn khấn cổ truyền</strong> và tải <strong>Chứng nhận Hành hương PNG</strong>.</p>
+                    </div>
+                    <a href="tam-linh.html" style="background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%); color: #0D1F2D; font-weight: 700; font-size: 0.95rem; padding: 0.82rem 1.6rem; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 6px 18px rgba(251, 191, 36, 0.35);">
+                        <span>Vào Chuyên Mục Tâm Linh</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
                 </div>
-                <a href="tam-linh.html" style="background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%); color: #0D1F2D; font-weight: 700; font-size: 0.95rem; padding: 0.8rem 1.6rem; border-radius: 50px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 15px rgba(251, 191, 36, 0.3);" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
-                    <span>Khám Phá Ngay</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
+                <div class="gf-spring-grid">
+                    <a class="gf-spring-card" href="destination-chua-huong.html#kho-anh-thuc-te">
+                        <img src="images/real-chua-huong/chuahuong_real_13.webp" alt="Chùa Hương ảnh và video thực tế" loading="lazy">
+                        <div class="gf-spring-card-body">
+                            <span class="gf-spring-card-tag">📸 MỚI: 31 ẢNH &amp; VIDEO THỰC TẾ</span>
+                            <div class="gf-spring-card-title">Chùa Hương (Hà Nội)</div>
+                            <div class="gf-spring-card-sub">Phim ngắn thực địa 1p56s + lộ trình 8 trạm Đền Trình, Suối Yến, Thiên Trù, Động Hương Tích.</div>
+                        </div>
+                    </a>
+                    <a class="gf-spring-card" href="tam-linh.html">
+                        <img src="images/tamlinh_hero_co_tu_viet_nam.webp" alt="Góc An Nhiên và 64 Cổ Tự Việt Nam" loading="lazy">
+                        <div class="gf-spring-card-body">
+                            <span class="gf-spring-card-tag">🪷 TƯƠNG TÁC CHÁNH NIỆM</span>
+                            <div class="gf-spring-card-title">Gieo Quẻ An Nhiên &amp; 64 Cổ Tự</div>
+                            <div class="gf-spring-card-sub">Thỉnh chuông, gõ mõ, rút thẻ quẻ an nhiên và khám phá 64 danh lam 3 miền Bắc – Trung – Nam.</div>
+                        </div>
+                    </a>
+                    <a class="gf-spring-card" href="destination-den-co-chin-gieng.html">
+                        <img src="images/cochingieng_card_chin_gieng_suoi_song.webp" alt="Đền Cô Chín Giếng Thanh Hóa" loading="lazy">
+                        <div class="gf-spring-card-body">
+                            <span class="gf-spring-card-tag">⛩️ TUYẾN ĐỀN MẪU XỨ THANH</span>
+                            <div class="gf-spring-card-title">Đền Cô Chín Giếng</div>
+                            <div class="gf-spring-card-sub">Di tích Quốc gia bên suối Sòng 9 miệng giếng thiêng, lộ trình 6 trạm &amp; văn khấn chuẩn.</div>
+                        </div>
+                    </a>
+                    <a class="gf-spring-card" href="destination-den-ong-hoang-muoi.html">
+                        <img src="images/onghoangmuoi_card_mo_hac_linh_tu.webp" alt="Đền Ông Hoàng Mười, Đền Cờn, Đền Chợ Củi" loading="lazy">
+                        <div class="gf-spring-card-body">
+                            <span class="gf-spring-card-tag">🌊 TUYẾN LINH TỪ XỨ NGHỆ</span>
+                            <div class="gf-spring-card-title">Ông Hoàng Mười • Đền Cờn • Đền Củi</div>
+                            <div class="gf-spring-card-sub">Hành hương Mỏ Hạc Linh Từ, Đền Cờn hướng Biển Đông &amp; Đền Chợ Củi ven sông Lam.</div>
+                        </div>
+                    </a>
+                </div>
             </div>
 
             <div class="dest-grid bento-grid" data-scroll>
@@ -1426,6 +1711,7 @@
 
     <script src="script.js?v=6"></script>
 
+    <script src="gofar-search-index.js?v=1" defer></script>
 </body>
 
 </html>
