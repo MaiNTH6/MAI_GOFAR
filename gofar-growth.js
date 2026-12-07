@@ -406,6 +406,7 @@
             <div class="gf-share-btns">
                 ${curFile.startsWith('destination-') ? `<a class="gf-btn gf-btn-maps" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(getDestinationMapQuery())}">🗺️ Chỉ đường Google Maps</a>` : ''}
                 <a class="gf-btn gf-btn-fb" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}">📘 Chia sẻ Facebook</a>
+                <a class="gf-btn gf-btn-fb" id="gfBtnFollowFb" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:rgba(147,197,253,0.4);" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/profile.php?id=61597140038774">👍 Theo dõi Facebook GO FAR</a>
                 <button type="button" class="gf-btn gf-btn-zalo" id="gfBtnZalo">💬 Gửi qua Zalo</button>
                 <button type="button" class="gf-btn gf-btn-copy" id="gfBtnCopyUrl">🔗 Sao chép liên kết</button>
                 ${navigator.share ? '<button type="button" class="gf-btn gf-btn-native" id="gfBtnNative">📲 Chia sẻ nhanh</button>' : ''}
@@ -458,6 +459,10 @@
         const btnFb = wrap.querySelector('.gf-btn-fb');
         if (btnFb) {
             btnFb.addEventListener('click', () => trackEvent('gofar_share', { method: 'facebook', page: curFile }));
+        }
+        const btnFollowFb = document.getElementById('gfBtnFollowFb');
+        if (btnFollowFb) {
+            btnFollowFb.addEventListener('click', () => trackEvent('gofar_follow_facebook', { page: curFile }));
         }
         const btnCopy = document.getElementById('gfBtnCopyUrl');
         if (btnCopy) {
