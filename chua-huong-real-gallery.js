@@ -15,10 +15,11 @@
 
     const CATEGORIES = [
         { key: 'all', label: 'Tất cả' },
-        { key: 'suoi-yen', label: 'Suối Yến' },
         { key: 'den-trinh', label: 'Đền Trình' },
+        { key: 'suoi-yen', label: 'Suối Yến' },
         { key: 'thien-tru', label: 'Chùa Thiên Trù' },
         { key: 'huong-tich', label: 'Động Hương Tích' },
+        { key: 'video', label: 'Video Thực Tế' },
         { key: 'le-hoi', label: 'Lễ Hội & Đời Sống' }
     ];
 
@@ -241,12 +242,16 @@
                 cursor: zoom-in;
                 background: #07131d;
             }
-            .real-photo-thumb img {
+            .real-photo-thumb img,
+            .real-photo-thumb video {
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
                 display: block;
                 transition: transform 0.35s ease;
+            }
+            .real-photo-thumb.is-video {
+                cursor: default;
             }
             .real-photo-card:hover .real-photo-thumb img {
                 transform: scale(1.04);
@@ -467,13 +472,19 @@
         if (!gridEl) return;
 
         const allPhotos = [...publicPhotos, ...localPhotos];
+        const imgCount = allPhotos.filter(p => p.type !== 'video').length;
+        const vidCount = allPhotos.filter(p => p.type === 'video').length;
         if (countEl) {
-            countEl.textContent = `📷 Đang lưu trữ: ${allPhotos.length} ảnh thực tế`;
+            countEl.textContent = vidCount > 0
+                ? `📷 Đang lưu trữ: ${imgCount} ảnh & ${vidCount} video thực tế`
+                : `📷 Đang lưu trữ: ${imgCount} ảnh thực tế`;
         }
 
         const filtered = activeCategory === 'all'
             ? allPhotos
-            : allPhotos.filter(p => p.category === activeCategory);
+            : activeCategory === 'video'
+                ? allPhotos.filter(p => p.type === 'video' || p.category === 'video')
+                : allPhotos.filter(p => p.category === activeCategory);
 
         if (filtered.length === 0) {
             gridEl.className = '';
@@ -499,16 +510,26 @@
 
         gridEl.className = 'real-archive-grid';
         gridEl.innerHTML = filtered.map((photo) => {
+            const isVideo = photo.type === 'video' || (photo.src && photo.src.toLowerCase().endsWith('.mp4'));
             const locText = photo.location || getCategoryLabel(photo.category);
-            const metaLine = [photo.date ? '📅 ' + photo.date : '', photo.author ? '📷 ' + photo.author : ''].filter(Boolean).join(' • ') || 'Ảnh thực địa Chùa Hương';
-            const sourceBadge = photo.isPublic ? '📸 Ảnh Thực Tế' : '💾 Lưu Cục Bộ';
-            return `
-                <article class="real-photo-card" data-photo-id="${escapeHtml(photo.id)}">
-                    <div class="real-photo-thumb" data-zoom-id="${escapeHtml(photo.id)}" title="Nhấn để phóng to ảnh thực tế">
+            const metaLine = [photo.date ? '📅 ' + photo.date : '', photo.author ? '📷 ' + photo.author : ''].filter(Boolean).join(' • ') || 'Tư liệu thực địa Chùa Hương';
+            const sourceBadge = isVideo ? '🎥 Video Thực Tế' : (photo.isPublic ? '📸 Ảnh Thực Tế' : '💾 Lưu Cục Bộ');
+            const mediaHtml = isVideo
+                ? `<div class="real-photo-thumb is-video">
+                        <video controls preload="metadata" playsinline ${photo.poster ? `poster="${escapeHtml(photo.poster)}"` : ''}>
+                            <source src="${escapeHtml(photo.src)}" type="video/mp4">
+                            Trình duyệt của bạn không hỗ trợ phát video MP4.
+                        </video>
+                        <span class="real-photo-tag">${sourceBadge}</span>
+                   </div>`
+                : `<div class="real-photo-thumb" data-zoom-id="${escapeHtml(photo.id)}" title="Nhấn để phóng to ảnh thực tế">
                         <img src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.title)}" loading="lazy">
                         <span class="real-photo-tag">${sourceBadge}</span>
                         <span class="real-photo-loc">📍 ${escapeHtml(locText)}</span>
-                    </div>
+                   </div>`;
+            return `
+                <article class="real-photo-card" data-photo-id="${escapeHtml(photo.id)}">
+                    ${mediaHtml}
                     <div class="real-photo-body">
                         <h4 class="real-photo-title">${escapeHtml(photo.title)}</h4>
                         <p class="real-photo-caption">${escapeHtml(photo.caption || 'Hình ảnh chụp thực tế tại quần thể thắng cảnh Hương Sơn.')}</p>
