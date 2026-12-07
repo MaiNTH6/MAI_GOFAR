@@ -2254,6 +2254,82 @@ Nam Mô Quán Thế Âm Bồ Tát! (3 lần, 3 lạy)</div>
                     </div>
                 </section>
 
+
+                <!-- 5. KHO LƯU TRỮ HÌNH ẢNH THỰC TẾ CHÙA HƯƠNG -->
+                <section class="content-section real-archive-section" id="kho-anh-thuc-te">
+                    <div class="real-archive-header">
+                        <div>
+                            <div class="real-badge-verified">📸 Ảnh Thực Tế • Lưu Trữ Tư Liệu</div>
+                            <h2 style="margin-bottom: 0.45rem;">📸 5. Kho Lưu Trữ Hình Ảnh Thực Tế Chùa Hương</h2>
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.94rem;">
+                                Không gian lưu giữ những khoảnh khắc <strong>chụp thực tế tại Quần thể di tích Chùa Hương</strong> (Suối Yến, Đền Trình, Chùa Thiên Trù, Động Hương Tích và mùa lễ hội) — hoàn toàn tách biệt với bộ ảnh minh họa nghệ thuật AI phía trên. Nhấn vào bất kỳ bức ảnh nào để phóng to toàn màn hình.
+                            </p>
+                        </div>
+                        <div class="real-archive-count" id="realChuaHuongCount">📷 Đang lưu trữ: 0 ảnh thực tế</div>
+                    </div>
+
+                    <div class="real-archive-toolbar">
+                        <div class="real-filter-pills" id="realFilterPills">
+                            <button type="button" class="real-filter-pill active" data-cat="all">Tất cả</button>
+                            <button type="button" class="real-filter-pill" data-cat="suoi-yen">Suối Yến</button>
+                            <button type="button" class="real-filter-pill" data-cat="den-trinh">Đền Trình</button>
+                            <button type="button" class="real-filter-pill" data-cat="thien-tru">Chùa Thiên Trù</button>
+                            <button type="button" class="real-filter-pill" data-cat="huong-tich">Động Hương Tích</button>
+                            <button type="button" class="real-filter-pill" data-cat="le-hoi">Lễ Hội &amp; Đời Sống</button>
+                        </div>
+                        <div class="real-action-group">
+                            <button type="button" class="btn-real-upload" id="btnToggleRealUpload">📤 Thêm Ảnh Thực Tế</button>
+                            <button type="button" class="btn-real-export" id="btnExportRealGallery">💾 Xuất JSON Kho Ảnh</button>
+                        </div>
+                    </div>
+
+                    <!-- FORM TẢI & LƯU TRỮ ẢNH THỰC TẾ -->
+                    <div class="real-upload-panel" id="realUploadPanel">
+                        <form id="realPhotoUploadForm">
+                            <div class="real-form-grid">
+                                <div class="real-field real-field-full">
+                                    <label for="realPhotoFiles">Chọn ảnh chụp thực tế từ máy tính / điện thoại (hỗ trợ chọn nhiều ảnh cùng lúc):</label>
+                                    <input type="file" id="realPhotoFiles" accept="image/*" multiple required>
+                                </div>
+                                <div class="real-field">
+                                    <label for="realPhotoTitle">Tiêu đề ảnh (để trống sẽ tự lấy tên tệp):</label>
+                                    <input type="text" id="realPhotoTitle" placeholder="VD: Thuyền nan sáng sớm trên Suối Yến">
+                                </div>
+                                <div class="real-field">
+                                    <label for="realPhotoCategory">Khu vực / Điểm chụp:</label>
+                                    <select id="realPhotoCategory">
+                                        <option value="suoi-yen">Suối Yến</option>
+                                        <option value="den-trinh">Đền Trình</option>
+                                        <option value="thien-tru">Chùa Thiên Trù</option>
+                                        <option value="huong-tich">Động Hương Tích</option>
+                                        <option value="le-hoi">Lễ Hội &amp; Đời Sống</option>
+                                    </select>
+                                </div>
+                                <div class="real-field">
+                                    <label for="realPhotoDate">Thời gian chụp:</label>
+                                    <input type="text" id="realPhotoDate" placeholder="VD: Tháng 02/2026">
+                                </div>
+                                <div class="real-field">
+                                    <label for="realPhotoAuthor">Người chụp / Nguồn ảnh:</label>
+                                    <input type="text" id="realPhotoAuthor" placeholder="VD: Sửu nhi">
+                                </div>
+                                <div class="real-field real-field-full">
+                                    <label for="realPhotoCaption">Ghi chú / Kỷ niệm chuyến đi:</label>
+                                    <textarea id="realPhotoCaption" rows="2" placeholder="Mô tả ngắn góc chụp thực tế, thời tiết hoặc kỷ niệm tại Chùa Hương..."></textarea>
+                                </div>
+                            </div>
+                            <div class="real-upload-actions">
+                                <button type="submit" class="btn-real-upload" id="btnSaveRealPhoto">💾 Lưu Vào Kho Ảnh Thực Tế</button>
+                                <button type="button" class="btn-real-export" id="btnCancelRealUpload">Hủy</button>
+                                <span style="font-size: 0.78rem; color: var(--text-muted);">* Ảnh được nén tối ưu &amp; lưu an toàn trong kho trình duyệt (IndexedDB). Để đăng công khai cho mọi độc giả, chép ảnh vào thư mục <code>images/real-chua-huong/</code>.</span>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- LƯỚI HIỂN THỊ ẢNH THỰC TẾ -->
+                    <div id="realChuaHuongGrid"></div>
+                </section>
+
                 <!-- FOOTER BÀI VIẾT -->
                 <div class="article-footer">
                     <div>
@@ -3391,5 +3467,6 @@ Nam Mô Quán Thế Âm Bồ Tát! (3 lần, 3 lạy)</div>
         }
     </script>
     <script src="gofar-growth.js?v=1" defer></script>
+    <script src="chua-huong-real-gallery.js?v=1" defer></script>
 </body>
 </html>

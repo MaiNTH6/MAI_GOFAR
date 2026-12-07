@@ -34,7 +34,7 @@ if (Test-Path "$sourceDir\CNAME") { Copy-Item -Path "$sourceDir\CNAME" -Destinat
 Write-Host "Đang sao chép tài nguyên hình ảnh & âm thanh (đã được tối ưu)..." -ForegroundColor Green
 $distImages = Join-Path $distDir "images"
 New-Item -ItemType Directory -Path $distImages | Out-Null
-Copy-Item -Path "$sourceDir\images\*" -Destination $distImages -Force
+Copy-Item -Path "$sourceDir\images\*" -Destination $distImages -Recurse -Force
 if (Test-Path "$sourceDir\audio") {
     $distAudio = Join-Path $distDir "audio"
     New-Item -ItemType Directory -Path $distAudio -Force | Out-Null
