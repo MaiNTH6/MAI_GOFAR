@@ -9,11 +9,20 @@
 (function () {
     'use strict';
 
+    const IS_EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
     const DB_NAME = 'GoFarChuaHuongRealArchiveDB';
     const STORE_NAME = 'photos';
-    const GALLERY_JSON_URL = 'images/real-chua-huong/gallery.json';
+    const GALLERY_JSON_URL = IS_EN ? 'images/real-chua-huong/gallery-en.json' : 'images/real-chua-huong/gallery.json';
 
-    const CATEGORIES = [
+    const CATEGORIES = IS_EN ? [
+        { key: 'all', label: 'All' },
+        { key: 'den-trinh', label: 'Trinh Temple' },
+        { key: 'suoi-yen', label: 'Yen Stream' },
+        { key: 'thien-tru', label: 'Thien Tru Pagoda' },
+        { key: 'huong-tich', label: 'Huong Tich Cave' },
+        { key: 'video', label: 'Real Video' },
+        { key: 'le-hoi', label: 'Festival & Life' }
+    ] : [
         { key: 'all', label: 'Tất cả' },
         { key: 'den-trinh', label: 'Đền Trình' },
         { key: 'suoi-yen', label: 'Suối Yến' },
@@ -488,9 +497,15 @@
         const imgCount = allPhotos.filter(p => p.type !== 'video').length;
         const vidCount = allPhotos.filter(p => p.type === 'video').length;
         if (countEl) {
-            countEl.textContent = vidCount > 0
-                ? `📷 Đang lưu trữ: ${imgCount} ảnh & ${vidCount} video thực tế`
-                : `📷 Đang lưu trữ: ${imgCount} ảnh thực tế`;
+            if (IS_EN) {
+                countEl.textContent = vidCount > 0
+                    ? `📷 Archived: ${imgCount} real photos & ${vidCount} video`
+                    : `📷 Archived: ${imgCount} real photos`;
+            } else {
+                countEl.textContent = vidCount > 0
+                    ? `📷 Đang lưu trữ: ${imgCount} ảnh & ${vidCount} video thực tế`
+                    : `📷 Đang lưu trữ: ${imgCount} ảnh thực tế`;
+            }
         }
 
         const filtered = activeCategory === 'all'
@@ -526,7 +541,9 @@
             const isVideo = photo.type === 'video' || (photo.src && photo.src.toLowerCase().endsWith('.mp4'));
             const locText = photo.location || getCategoryLabel(photo.category);
             const metaLine = [photo.date ? '📅 ' + photo.date : '', photo.author ? '📷 ' + photo.author : ''].filter(Boolean).join(' • ') || 'Tư liệu thực địa Chùa Hương';
-            const sourceBadge = isVideo ? '🎥 Video Thực Tế' : (photo.isPublic ? '📸 Ảnh Thực Tế' : '💾 Lưu Cục Bộ');
+            const sourceBadge = isVideo
+                ? (IS_EN ? '🎥 Real Video' : '🎥 Video Thực Tế')
+                : (photo.isPublic ? (IS_EN ? '📸 Real Photo' : '📸 Ảnh Thực Tế') : (IS_EN ? '💾 Local Archive' : '💾 Lưu Cục Bộ'));
             const mediaHtml = isVideo
                 ? `<div class="real-photo-thumb is-video">
                         <video controls preload="metadata" playsinline ${photo.poster ? `poster="${escapeHtml(photo.poster)}"` : ''}>

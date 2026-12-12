@@ -342,6 +342,8 @@
         return cleaned + ', Việt Nam';
     }
 
+    const IS_EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+
     function injectGoogleMapsDirections() {
         const curFile = getCurrentFile();
         if (!curFile.startsWith('destination-')) return;
@@ -349,7 +351,7 @@
         const query = getDestinationMapQuery();
         const dirUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(query);
         const searchUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
-        const displayPlace = query.replace(/,\s*Việt Nam$/, '');
+        const displayPlace = query.replace(/,\s*(?:Việt Nam|Vietnam)$/i, '');
 
         // 1. Add button inside sidebar info card (desktop)
         const infoCard = document.querySelector('.sidebar .info-card, .sidebar-card');
@@ -359,7 +361,7 @@
             sbBtn.href = dirUrl;
             sbBtn.target = '_blank';
             sbBtn.rel = 'noopener noreferrer';
-            sbBtn.innerHTML = '🗺️ Chỉ Đường Google Maps';
+            sbBtn.innerHTML = IS_EN ? '🗺️ Google Maps Directions' : '🗺️ Chỉ Đường Google Maps';
             sbBtn.addEventListener('click', () => trackEvent('gofar_maps_click', { placement: 'sidebar', page: curFile }));
             infoCard.appendChild(sbBtn);
         }
@@ -370,7 +372,15 @@
             const bar = document.createElement('div');
             bar.id = 'gfMapsTopBar';
             bar.className = 'gf-maps-inline-bar';
-            bar.innerHTML = `
+            bar.innerHTML = IS_EN ? `
+                <div class="gf-maps-inline-text">
+                    📍 <strong>${displayPlace}</strong> — Open GPS navigation &amp; directions from your location
+                </div>
+                <div class="gf-maps-inline-btns">
+                    <a class="gf-btn gf-btn-maps" style="padding:0.5rem 1rem;font-size:0.84rem;" target="_blank" rel="noopener noreferrer" href="${dirUrl}">🧭 Get Directions</a>
+                    <a class="gf-btn gf-btn-copy" style="padding:0.5rem 0.95rem;font-size:0.84rem;" target="_blank" rel="noopener noreferrer" href="${searchUrl}">🗺️ View on Map</a>
+                </div>
+            ` : `
                 <div class="gf-maps-inline-text">
                     📍 <strong>${displayPlace}</strong> — Mở bản đồ định vị &amp; chỉ đường trực tiếp từ vị trí của bạn
                 </div>
