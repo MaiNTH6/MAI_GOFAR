@@ -416,7 +416,8 @@
             <div class="gf-share-btns">
                 ${curFile.startsWith('destination-') ? `<a class="gf-btn gf-btn-maps" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(getDestinationMapQuery())}">🗺️ Chỉ đường Google Maps</a>` : ''}
                 <a class="gf-btn gf-btn-fb" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}">📘 Chia sẻ Facebook</a>
-                <a class="gf-btn gf-btn-fb" id="gfBtnFollowFb" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:rgba(147,197,253,0.4);" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/profile.php?id=61597140038774">👍 Theo dõi Facebook GO FAR</a>
+                <a class="gf-btn gf-btn-fb" id="gfBtnFollowFb" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:rgba(147,197,253,0.4);" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/profile.php?id=61597140038774">${IS_EN ? '👍 Follow GO FAR Facebook' : '👍 Theo dõi Facebook GO FAR'}</a>
+                <a class="gf-btn" id="gfBtnFollowYt" style="background:linear-gradient(135deg,#dc2626,#b91c1c);border-color:rgba(252,165,165,0.4);" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@gofarvietnam">${IS_EN ? '▶️ YouTube GO FAR' : '▶️ Kênh YouTube GO FAR'}</a>
                 <button type="button" class="gf-btn gf-btn-zalo" id="gfBtnZalo">💬 Gửi qua Zalo</button>
                 <button type="button" class="gf-btn gf-btn-copy" id="gfBtnCopyUrl">🔗 Sao chép liên kết</button>
                 ${navigator.share ? '<button type="button" class="gf-btn gf-btn-native" id="gfBtnNative">📲 Chia sẻ nhanh</button>' : ''}
@@ -473,6 +474,10 @@
         const btnFollowFb = document.getElementById('gfBtnFollowFb');
         if (btnFollowFb) {
             btnFollowFb.addEventListener('click', () => trackEvent('gofar_follow_facebook', { page: curFile }));
+        }
+        const btnFollowYt = document.getElementById('gfBtnFollowYt');
+        if (btnFollowYt) {
+            btnFollowYt.addEventListener('click', () => trackEvent('gofar_follow_youtube', { page: curFile }));
         }
         const btnCopy = document.getElementById('gfBtnCopyUrl');
         if (btnCopy) {
