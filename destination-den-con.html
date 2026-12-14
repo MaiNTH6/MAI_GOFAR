@@ -2242,6 +2242,76 @@ Nam mô A Di Đà Phật! (3 lần, 3 vái)</div>
                     </div>
                 </section>
 
+                <!-- 5. KHO LƯU TRỮ HÌNH ẢNH THỰC TẾ ĐỀN CỜN -->
+                <section class="content-section real-archive-section" id="kho-anh-thuc-te">
+                    <div class="real-archive-header">
+                        <div>
+                            <div class="real-badge-verified">📸 Ảnh Thực Tế • Lưu Trữ Tư Liệu</div>
+                            <h2 style="margin-bottom: 0.45rem;">📸 5. Kho Lưu Trữ Hình Ảnh Thực Tế Đền Cờn</h2>
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.94rem;">
+                                Không gian lưu giữ những khoảnh khắc <strong>chụp thực tế tại Quần thể Di tích Quốc gia Đền Cờn</strong> (Đền Cờn Trong, Đền Cờn Ngoài, Cửa biển Lạch Cờn &amp; Lễ hội Cầu Ngư) — hoàn toàn tách biệt với bộ ảnh minh họa nghệ thuật AI phía trên. Nhấn vào ảnh để phóng to toàn màn hình.
+                            </p>
+                        </div>
+                        <div class="real-archive-count" id="realDenConCount">📷 Đang lưu trữ: 0 ảnh thực tế</div>
+                    </div>
+
+                    <div class="real-archive-toolbar">
+                        <div class="real-filter-pills" id="realFilterPills">
+                            <button type="button" class="real-filter-pill active" data-cat="all">Tất cả</button>
+                            <button type="button" class="real-filter-pill" data-cat="den-con-trong">Đền Cờn Trong</button>
+                            <button type="button" class="real-filter-pill" data-cat="den-con-ngoai">Đền Cờn Ngoài</button>
+                            <button type="button" class="real-filter-pill" data-cat="lach-con">Cửa Biển Lạch Cờn</button>
+                            <button type="button" class="real-filter-pill" data-cat="le-hoi">Lễ Hội Cầu Ngư</button>
+                            <button type="button" class="real-filter-pill" data-cat="video">🎥 Video Thực Tế</button>
+                        </div>
+                        <div class="real-action-group">
+                            <button type="button" class="btn-real-upload" id="btnToggleRealUpload">📤 Thêm Ảnh Thực Tế</button>
+                        </div>
+                    </div>
+
+                    <div class="real-upload-panel" id="realUploadPanel">
+                        <form id="realPhotoUploadForm">
+                            <div class="real-form-grid">
+                                <div class="real-field real-field-full">
+                                    <label for="realPhotoFiles">Chọn ảnh chụp thực tế từ máy tính / điện thoại (chọn được nhiều ảnh cùng lúc):</label>
+                                    <input type="file" id="realPhotoFiles" accept="image/*" multiple required>
+                                </div>
+                                <div class="real-field">
+                                    <label for="realPhotoTitle">Tiêu đề ảnh (để trống sẽ tự lấy tên tệp):</label>
+                                    <input type="text" id="realPhotoTitle" placeholder="VD: Đền Cờn Ngoài hướng ra cửa biển Lạch Cờn">
+                                </div>
+                                <div class="real-field">
+                                    <label for="realPhotoCategory">Khu vực chụp:</label>
+                                    <select id="realPhotoCategory">
+                                        <option value="den-con-trong">Đền Cờn Trong</option>
+                                        <option value="den-con-ngoai">Đền Cờn Ngoài</option>
+                                        <option value="lach-con">Cửa Biển Lạch Cờn</option>
+                                        <option value="le-hoi">Lễ Hội Cầu Ngư</option>
+                                    </select>
+                                </div>
+                                <div class="real-field">
+                                    <label for="realPhotoDate">Thời gian chụp:</label>
+                                    <input type="text" id="realPhotoDate" placeholder="VD: 2026">
+                                </div>
+                                <div class="real-field">
+                                    <label for="realPhotoAuthor">Người chụp / Nguồn ảnh:</label>
+                                    <input type="text" id="realPhotoAuthor" placeholder="VD: GO FAR Thực Địa">
+                                </div>
+                                <div class="real-field real-field-full">
+                                    <label for="realPhotoCaption">Ghi chú / Kỷ niệm chuyến đi:</label>
+                                    <textarea id="realPhotoCaption" rows="2" placeholder="Mô tả ngắn góc chụp thực tế tại Đền Cờn Nghệ An..."></textarea>
+                                </div>
+                            </div>
+                            <div class="real-upload-actions">
+                                <button type="submit" class="btn-real-upload">💾 Lưu Vào Kho Ảnh Thực Tế</button>
+                                <button type="button" class="btn-real-cancel" id="btnCancelRealUpload">Hủy</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="realDenConGrid"></div>
+                </section>
+
             </main>
         </div>
     </div>
@@ -2973,5 +3043,6 @@ Nam mô A Di Đà Phật! (3 lần, 3 vái)</div>
         });
     </script>
     <script src="gofar-growth.js?v=2" defer></script>
+    <script src="den-con-real-gallery.js?v=1" defer></script>
 </body>
 </html>
