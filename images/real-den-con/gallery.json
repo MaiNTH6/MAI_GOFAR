@@ -1,5 +1,83 @@
 {
   "destination": "Đền Cờn (Phường Quỳnh Mai, Hoàng Mai, Nghệ An)",
-  "description": "Kho lưu trữ hình ảnh và video quay chụp thực tế tại Quần thể Di tích Quốc gia Đền Cờn (Đền Cờn Trong, Đền Cờn Ngoài, Cửa biển Lạch Cờn và Lễ hội Cầu Ngư).",
-  "photos": []
+  "description": "Kho lưu trữ 7 hình ảnh chụp thực tế tại Đền Cờn Ngoài và Cửa biển Lạch Cờn (Nghệ An) — nơi nổi tiếng với thế đất tọa sơn hướng hải nhìn thẳng ra Biển Đông.",
+  "photos": [
+    {
+      "id": "dencon-real-07",
+      "type": "image",
+      "src": "images/real-den-con/dencon_real_07.webp",
+      "title": "Lối bậc đá dẫn lên Đền Cờn Ngoài giữa vách đá tự nhiên",
+      "category": "den-con-ngoai",
+      "location": "Đền Cờn Ngoài",
+      "date": "2026",
+      "author": "GO FAR Thực Địa",
+      "caption": "Con đường bậc đá tay vịn xanh sạch đẹp uốn mình qua mỏm đá tự nhiên, tán cây xanh và đèn lồng đỏ dẫn lên khu vực Đền Cờn Ngoài."
+    },
+    {
+      "id": "dencon-real-04",
+      "type": "image",
+      "src": "images/real-den-con/dencon_real_04.webp",
+      "title": "Sân thượng & Lá cờ hội Đền Cờn Ngoài hướng ra Biển Đông",
+      "category": "den-con-ngoai",
+      "location": "Đền Cờn Ngoài",
+      "date": "2026",
+      "author": "GO FAR Thực Địa",
+      "caption": "Không gian thoáng đãng trên đỉnh mỏm đá Đền Cờn Ngoài với lan can đá và lá cờ lễ hội tung bay trong nắng gió cửa biển."
+    },
+    {
+      "id": "dencon-real-02",
+      "type": "image",
+      "src": "images/real-den-con/dencon_real_02.webp",
+      "title": "Bia đá ghi dấu lịch sử Quần thể Di tích Đền Cờn",
+      "category": "den-con-ngoai",
+      "location": "Đền Cờn Ngoài",
+      "date": "2026",
+      "author": "GO FAR Thực Địa",
+      "caption": "Bia đá tại Đền Cờn Ngoài khắc rõ câu truyền tụng 'Nhất Cờn, nhì Quả, tam Bạch Mã, tứ Chiêu Trưng', lịch sử Đền Cờn Trong – Đền Cờn Ngoài và lễ hội 19–21 tháng Giêng Âm lịch."
+    },
+    {
+      "id": "dencon-real-01",
+      "type": "image",
+      "src": "images/real-den-con/dencon_real_01.webp",
+      "title": "Toàn cảnh bãi biển & Cửa Lạch Cờn nhìn từ Đền Cờn Ngoài",
+      "category": "lach-con",
+      "location": "Cửa Biển Lạch Cờn",
+      "date": "2026",
+      "author": "GO FAR Thực Địa",
+      "caption": "Góc nhìn trên cao qua tán cây xanh bao quát trọn vẹn đường cong bờ cát trắng và mặt biển lấp lánh ánh nắng tại cửa Lạch Cờn."
+    },
+    {
+      "id": "dencon-real-03",
+      "type": "image",
+      "src": "images/real-den-con/dencon_real_03.webp",
+      "title": "Biển Đông xanh thẳm & mũi núi Quỳnh Phương nhìn từ mỏm đá đền",
+      "category": "lach-con",
+      "location": "Cửa Biển Lạch Cờn",
+      "date": "2026",
+      "author": "GO FAR Thực Địa",
+      "caption": "Thế đất phong thủy 'tọa sơn hướng hải' độc đáo của Đền Cờn Ngoài hướng thẳng tầm mắt ra vùng biển rộng lớn và mũi núi Quỳnh Phương."
+    },
+    {
+      "id": "dencon-real-05",
+      "type": "image",
+      "src": "images/real-den-con/dencon_real_05.webp",
+      "title": "Ghềnh đá tự nhiên & sóng biển ngay dưới chân Đền Cờn Ngoài",
+      "category": "lach-con",
+      "location": "Cửa Biển Lạch Cờn",
+      "date": "2026",
+      "author": "GO FAR Thực Địa",
+      "caption": "Bờ kè ghềnh đá sát mép nước Biển Đông phẳng lặng dưới bầu trời xanh trong vắt ngay dưới chân mỏm đá Đền Cờn Ngoài."
+    },
+    {
+      "id": "dencon-real-06",
+      "type": "image",
+      "src": "images/real-den-con/dencon_real_06.webp",
+      "title": "Tán bàng biển đổi lá đỏ soi bóng xuống biển Lạch Cờn",
+      "category": "lach-con",
+      "location": "Cửa Biển Lạch Cờn",
+      "date": "2026",
+      "author": "GO FAR Thực Địa",
+      "caption": "Khung cảnh thơ mộng với tán lá bàng biển chuyển sắc đỏ rực rỡ vươn mình ra phía sóng biển xanh biếc tại khuôn viên Đền Cờn Ngoài."
+    }
+  ]
 }
