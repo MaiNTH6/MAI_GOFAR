@@ -7,11 +7,19 @@
 (function () {
     'use strict';
 
+    const IS_EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
     const DB_NAME = 'GoFarDenConRealArchiveDB';
     const STORE_NAME = 'photos';
-    const GALLERY_JSON_URL = 'images/real-den-con/gallery.json';
+    const GALLERY_JSON_URL = IS_EN ? 'images/real-den-con/gallery-en.json' : 'images/real-den-con/gallery.json';
 
-    const CATEGORIES = [
+    const CATEGORIES = IS_EN ? [
+        { key: 'all', label: 'All' },
+        { key: 'den-con-trong', label: 'Inner Con Temple' },
+        { key: 'den-con-ngoai', label: 'Outer Con Temple' },
+        { key: 'lach-con', label: 'Lach Con Estuary' },
+        { key: 'le-hoi', label: 'Sea-Praying Festival' },
+        { key: 'video', label: 'Real Video' }
+    ] : [
         { key: 'all', label: 'Tất cả' },
         { key: 'den-con-trong', label: 'Đền Cờn Trong' },
         { key: 'den-con-ngoai', label: 'Đền Cờn Ngoài' },
@@ -347,7 +355,7 @@
 
     function getCategoryLabel(key) {
         const found = CATEGORIES.find(c => c.key === key);
-        return found ? found.label : 'Đền Cờn';
+        return found ? found.label : (IS_EN ? 'Con Temple' : 'Đền Cờn');
     }
 
     function notify(msg) {
@@ -364,9 +372,15 @@
         const imgCount = allPhotos.filter(p => p.type !== 'video').length;
         const vidCount = allPhotos.filter(p => p.type === 'video').length;
         if (countEl) {
-            countEl.textContent = vidCount > 0
-                ? `📷 Đang lưu trữ: ${imgCount} ảnh & ${vidCount} video thực tế`
-                : `📷 Đang lưu trữ: ${imgCount} ảnh thực tế`;
+            if (IS_EN) {
+                countEl.textContent = vidCount > 0
+                    ? `📷 Archived: ${imgCount} real photos & ${vidCount} video`
+                    : `📷 Archived: ${imgCount} real photos`;
+            } else {
+                countEl.textContent = vidCount > 0
+                    ? `📷 Đang lưu trữ: ${imgCount} ảnh & ${vidCount} video thực tế`
+                    : `📷 Đang lưu trữ: ${imgCount} ảnh thực tế`;
+            }
         }
 
         const filtered = activeCategory === 'all'
@@ -380,9 +394,13 @@
             gridEl.innerHTML = `
                 <div class="real-empty-state">
                     <div style="font-size:2.4rem;">📸</div>
-                    <h4>${allPhotos.length === 0 ? 'Kho Lưu Trữ Ảnh Thực Tế Đền Cờn Đã Sẵn Sàng' : 'Chưa có tư liệu nào ở mục "' + escapeHtml(getCategoryLabel(activeCategory)) + '"'}</h4>
-                    <p>Khu vực này dành riêng trưng bày <strong>hình ảnh &amp; video quay chụp thực tế tại Đền Cờn</strong> (Đền Cờn Trong, Đền Cờn Ngoài, Cửa biển Lạch Cờn &amp; Lễ hội Cầu Ngư), tách biệt rõ với bộ ảnh minh họa nghệ thuật AI phía trên.</p>
-                    <button type="button" class="btn-real-upload" id="btnEmptyOpenUpload">📤 Thêm Ảnh Thực Tế Đầu Tiên</button>
+                    <h4>${IS_EN
+                        ? (allPhotos.length === 0 ? 'Con Temple Real Photo Archive Ready' : 'No photos yet in "' + escapeHtml(getCategoryLabel(activeCategory)) + '"')
+                        : (allPhotos.length === 0 ? 'Kho Lưu Trữ Ảnh Thực Tế Đền Cờn Đã Sẵn Sàng' : 'Chưa có tư liệu nào ở mục "' + escapeHtml(getCategoryLabel(activeCategory)) + '"')}</h4>
+                    <p>${IS_EN
+                        ? 'This gallery showcases <strong>authentic on-site photos &amp; videos taken at Con Temple</strong> (Inner Con Temple, Outer Con Temple, Lach Con Estuary &amp; Sea-Praying Festival).'
+                        : 'Khu vực này dành riêng trưng bày <strong>hình ảnh &amp; video quay chụp thực tế tại Đền Cờn</strong> (Đền Cờn Trong, Đền Cờn Ngoài, Cửa biển Lạch Cờn &amp; Lễ hội Cầu Ngư), tách biệt rõ với bộ ảnh minh họa nghệ thuật AI phía trên.'}</p>
+                    <button type="button" class="btn-real-upload" id="btnEmptyOpenUpload">${IS_EN ? '📤 Add Real Photo' : '📤 Thêm Ảnh Thực Tế Đầu Tiên'}</button>
                 </div>
             `;
             const eb = document.getElementById('btnEmptyOpenUpload');
@@ -394,8 +412,10 @@
         gridEl.innerHTML = filtered.map((photo) => {
             const isVideo = photo.type === 'video' || (photo.src && photo.src.toLowerCase().includes('.mp4'));
             const locText = photo.location || getCategoryLabel(photo.category);
-            const metaLine = [photo.date ? '📅 ' + photo.date : '', photo.author ? '📷 ' + photo.author : ''].filter(Boolean).join(' • ') || 'Tư liệu thực địa Đền Cờn';
-            const sourceBadge = isVideo ? '🎥 Video Thực Tế' : (photo.isPublic ? '📸 Ảnh Thực Tế' : '💾 Lưu Cục Bộ');
+            const metaLine = [photo.date ? '📅 ' + photo.date : '', photo.author ? '📷 ' + photo.author : ''].filter(Boolean).join(' • ') || (IS_EN ? 'Con Temple Field Archive' : 'Tư liệu thực địa Đền Cờn');
+            const sourceBadge = IS_EN
+                ? (isVideo ? '🎥 Real Video' : (photo.isPublic ? '📸 Real Photo' : '💾 Local Save'))
+                : (isVideo ? '🎥 Video Thực Tế' : (photo.isPublic ? '📸 Ảnh Thực Tế' : '💾 Lưu Cục Bộ'));
             const featuredCls = (isVideo && photo.featured) ? ' is-featured-video' : '';
             const mediaHtml = isVideo
                 ? `<div class="real-photo-thumb is-video">
@@ -404,7 +424,7 @@
                         </video>
                         <span class="real-photo-tag">${sourceBadge}</span>
                    </div>`
-                : `<div class="real-photo-thumb" data-zoom-id="${escapeHtml(photo.id)}" title="Nhấn để phóng to ảnh thực tế">
+                : `<div class="real-photo-thumb" data-zoom-id="${escapeHtml(photo.id)}" title="${IS_EN ? 'Click to view full screen' : 'Nhấn để phóng to ảnh thực tế'}">
                         <img src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.title)}" loading="lazy">
                         <span class="real-photo-tag">${sourceBadge}</span>
                         <span class="real-photo-loc">📍 ${escapeHtml(locText)}</span>
@@ -414,10 +434,10 @@
                     ${mediaHtml}
                     <div class="real-photo-body">
                         <h4 class="real-photo-title">${escapeHtml(photo.title)}</h4>
-                        <p class="real-photo-caption">${escapeHtml(photo.caption || 'Hình ảnh thực tế tại Quần thể Di tích Quốc gia Đền Cờn.')}</p>
+                        <p class="real-photo-caption">${escapeHtml(photo.caption || (IS_EN ? 'Authentic on-site photo taken at Con Temple National Monument.' : 'Hình ảnh thực tế tại Quần thể Di tích Quốc gia Đền Cờn.'))}</p>
                         <div class="real-photo-meta">
                             <span>${escapeHtml(metaLine)}</span>
-                            ${!photo.isPublic ? `<button type="button" class="btn-real-del" data-del-id="${escapeHtml(photo.id)}">🗑️ Xóa</button>` : ''}
+                            ${!photo.isPublic ? `<button type="button" class="btn-real-del" data-del-id="${escapeHtml(photo.id)}">${IS_EN ? '🗑️ Delete' : '🗑️ Xóa'}</button>` : ''}
                         </div>
                     </div>
                 </article>
@@ -429,7 +449,7 @@
                 const found = allPhotos.find(p => p.id === el.getAttribute('data-zoom-id'));
                 if (!found || typeof window.openLightbox !== 'function') return;
                 const fullCaption = [found.caption, found.location ? '📍 ' + found.location : '', found.date ? '📅 ' + found.date : '', found.author ? '📷 ' + found.author : ''].filter(Boolean).join(' • ');
-                window.openLightbox(found.src, '📸 [Ảnh Thực Tế] ' + found.title, fullCaption);
+                window.openLightbox(found.src, (IS_EN ? '📸 [Real Photo] ' : '📸 [Ảnh Thực Tế] ') + found.title, fullCaption);
             });
         });
 
